@@ -32,6 +32,7 @@ import type {
 import { FRONTX_ACTION_MOUNT_EXT, FRONTX_ACTION_UNMOUNT_EXT } from '@gears-frontx/gts-plugin';
 import {
   extensionModalSchema,
+  telemetryReportContextSchema,
   popupDomain,
   type ExtensionPresentation,
 } from '../../../src/index';
@@ -412,6 +413,7 @@ export function registerModalDomain(app: FrontXApp): void {
     throw new Error('[MFE Bootstrap] mfeRegistry is not available on app instance');
   }
   registry.typeSystem.registerSchema(extensionModalSchema);
+  registry.typeSystem.registerSchema(telemetryReportContextSchema);
   for (const schema of CHROME_MODAL_ACTION_SCHEMAS) {
     registry.typeSystem.registerSchema(schema);
   }

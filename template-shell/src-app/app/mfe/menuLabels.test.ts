@@ -3,6 +3,7 @@ import {
   extensionScreenSchema,
   languageCodeSchema,
   languageSchema,
+  telemetryReportContextSchema,
   screenLabelsSchema,
   themeSchema,
   screenDomain,
@@ -24,6 +25,7 @@ function store(): typeof gtsPlugin {
   plugin.registerSchema(themeSchema);
   plugin.registerSchema(languageCodeSchema);
   plugin.registerSchema(languageSchema);
+  plugin.registerSchema(telemetryReportContextSchema);
   plugin.registerSchema(extensionScreenSchema);
   plugin.registerSchema(screenLabelsSchema);
   // An instance reference must find its entity, so the screen domain and each

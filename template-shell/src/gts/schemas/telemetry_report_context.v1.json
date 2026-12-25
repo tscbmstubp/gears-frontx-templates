@@ -1,0 +1,20 @@
+{
+  "$id": "gts://gts.frontx.mfes.comm.shared_property.v1~frontx.mfes.comm.telemetry_report_context.v1~",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "The shell's telemetry report context, or null in a shell whose telemetry takes no reports. generation: the telemetry client's current generation; page: the record id of the current page view, or null.",
+  "allOf": [{ "$ref": "gts://gts.frontx.mfes.comm.shared_property.v1~" }],
+  "properties": {
+    "value": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": { "generation": { "type": "integer" }, "page": { "type": ["string", "null"] } },
+          "required": ["generation", "page"]
+        },
+        { "type": "null" }
+      ]
+    }
+  },
+  "required": ["value"]
+}

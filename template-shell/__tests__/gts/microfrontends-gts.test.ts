@@ -28,6 +28,7 @@ import {
   extensionScreenSchema,
   languageCodeSchema,
   languageSchema,
+  telemetryReportContextSchema,
   overlayDomain,
   popupDomain,
   screenDomain,
@@ -43,6 +44,7 @@ const optional = () => (ctx: DomainContext, hooks: ContainerHooks) =>
 const SHARED_PROPERTIES = [
   'gts.frontx.mfes.comm.shared_property.v1~frontx.mfes.comm.theme.v1~',
   'gts.frontx.mfes.comm.shared_property.v1~frontx.mfes.comm.language.v1~',
+  'gts.frontx.mfes.comm.shared_property.v1~frontx.mfes.comm.telemetry_report_context.v1~',
 ];
 const LOAD_EXT = 'gts.frontx.mfes.comm.action.v1~frontx.mfes.ext.load_ext.v1~';
 const MOUNT_EXT = 'gts.frontx.mfes.comm.action.v1~frontx.mfes.ext.mount_ext.v1~';
@@ -56,6 +58,7 @@ describe('microfrontends() on the template GTS vocabulary', () => {
     gtsPlugin.registerSchema(themeSchema);
     gtsPlugin.registerSchema(languageCodeSchema);
     gtsPlugin.registerSchema(languageSchema);
+    gtsPlugin.registerSchema(telemetryReportContextSchema);
     gtsPlugin.registerSchema(extensionScreenSchema);
     app = createFrontX()
       .use(microfrontends({ typeSystem: gtsPlugin }))

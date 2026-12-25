@@ -15,6 +15,7 @@ import {
   extensionScreenSchema,
   languageCodeSchema,
   languageSchema,
+  telemetryReportContextSchema,
   themeSchema,
   FRONTX_POPUP_DOMAIN,
   FRONTX_SCREEN_DOMAIN,
@@ -84,6 +85,7 @@ beforeAll(() => {
   gtsPlugin.registerSchema(themeSchema);
   gtsPlugin.registerSchema(languageCodeSchema);
   gtsPlugin.registerSchema(languageSchema);
+  gtsPlugin.registerSchema(telemetryReportContextSchema);
   gtsPlugin.registerSchema(extensionScreenSchema);
   for (const schema of [...CHROME_ACTION_SCHEMAS, ...CHROME_MODAL_ACTION_SCHEMAS]) {
     gtsPlugin.registerSchema(schema);

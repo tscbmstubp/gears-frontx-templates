@@ -26,6 +26,7 @@ import type {
 import {
   extensionScreenSchema,
   languageCodeSchema,
+  telemetryReportContextSchema,
   screenDomain,
 } from '../../../src/index';
 import { claimAutomaticReload } from './automaticReload';
@@ -231,6 +232,9 @@ export function registerScreenDomain(app: FrontXApp): void {
   // no references, and the mediator resolves them per action at dispatch.
   registry.typeSystem.registerSchema(languageCodeSchema);
   registry.typeSystem.registerSchema(extensionScreenSchema);
+  // The declaration names this shared property, and the registry refuses a
+  // domain whose property type is unknown.
+  registry.typeSystem.registerSchema(telemetryReportContextSchema);
   for (const schema of CHROME_ACTION_SCHEMAS) {
     registry.typeSystem.registerSchema(schema);
   }

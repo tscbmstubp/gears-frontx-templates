@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import type { ChildMfeBridge } from '@gears-frontx/react/mfe';
 import { useSharedProperty } from '@gears-frontx/react/mfe';
 import { Skeleton } from '@gears-frontx/ui-kit';
@@ -6,6 +6,7 @@ import { useScreenTranslations } from '../../shared/useScreenTranslations';
 import { useHostDirection } from '../../shared/useHostDirection';
 import { kitThemeScopeFor } from '../../shared/kitThemeScope';
 import { DEFAULT_THEME_ID } from '../../shared/readBridgeProperty';
+import type { BlankReporter } from '../../shared/telemetryReporter';
 import styles from './HomeScreen.module.css';
 import { FRONTX_SHARED_PROPERTY_THEME, FRONTX_SHARED_PROPERTY_LANGUAGE } from '../../shellContract';
 
@@ -20,6 +21,8 @@ const languageModules = import.meta.glob('./i18n/*.json') as Record<
  */
 interface HomeScreenProps {
   bridge: ChildMfeBridge;
+  /** The package's telemetry reporter; the lifecycle creates it at mount. */
+  reporter?: BlankReporter;
 }
 
 /**
@@ -36,13 +39,21 @@ interface HomeScreenProps {
  *
  * Replace the heading and the paragraph with the real screen; keep the wiring.
  */
-export const HomeScreen: React.FC<HomeScreenProps> = ({ bridge }) => {
+export const HomeScreen: React.FC<HomeScreenProps> = ({ bridge, reporter }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const sharedTheme = useSharedProperty(FRONTX_SHARED_PROPERTY_THEME, { bridge, fallback: DEFAULT_THEME_ID });
   const theme = typeof sharedTheme === 'string' ? sharedTheme : DEFAULT_THEME_ID;
   const sharedLanguage = useSharedProperty(FRONTX_SHARED_PROPERTY_LANGUAGE, { bridge, fallback: 'en' });
   const language = typeof sharedLanguage === 'string' ? sharedLanguage : 'en';
   useHostDirection(containerRef, language);
+
+  const languageAtMount = useRef(language);
+  useEffect(() => {
+    reporter?.record('blank.home_viewed', { language: languageAtMount.current });
+    return () => {
+      reporter?.record('blank.home_left', { reason: 'unmount' });
+    };
+  }, [reporter]);
 
   const { t, loading } = useScreenTranslations(languageModules, bridge);
 
@@ -95,6 +106,14 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ bridge }) => {
         <p className={styles.description} data-testid="screen-empty-state">
           {t('empty_state')}
         </p>
+        {/* Prototype control with an untranslated label: it exists to record a primary action. */}
+        <button
+          type="button"
+          data-testid="screen-refresh"
+          onClick={() => reporter?.recordAction('home.refresh', 'primary')}
+        >
+          Refresh
+        </button>
       </div>
     </div>
   );

@@ -357,7 +357,7 @@ describe('bootstrapMFE (host-app)', () => {
     expect(screenDeclaration.extensionsActions).toBeUndefined();
     // The screen extension type, the language code type the set_language
     // schema references, and the four chrome action types.
-    expect(registerSchema).toHaveBeenCalledTimes(6);
+    expect(registerSchema).toHaveBeenCalledTimes(7);
     expect(registerSchema).toHaveBeenCalledWith(languageCodeSchema);
     // The language code type has to precede the chrome schemas: registerSchema
     // resolves no $refs, and the set_language payload points at that type.
@@ -1128,6 +1128,7 @@ describe('bootstrapMFE (host-app)', () => {
         themeSchema,
         languageCodeSchema,
         languageSchema,
+        telemetryReportContextSchema,
         extensionScreenSchema,
       } = await import('../../../src/index');
       const { CHROME_ACTION_SCHEMAS, CHROME_SET_LANGUAGE } = await import('./chrome-actions');
@@ -1146,6 +1147,7 @@ describe('bootstrapMFE (host-app)', () => {
         themeSchema,
         languageCodeSchema,
         languageSchema,
+        telemetryReportContextSchema,
         extensionScreenSchema,
         ...CHROME_ACTION_SCHEMAS,
       ]) {
@@ -1188,6 +1190,7 @@ describe('bootstrapMFE (host-app)', () => {
         themeSchema,
         languageCodeSchema,
         languageSchema,
+        telemetryReportContextSchema,
         extensionScreenSchema,
       } = await import('../../../src/index');
       const { CHROME_ACTION_SCHEMAS, CHROME_SET_LANGUAGE } = await import('./chrome-actions');
@@ -1204,6 +1207,7 @@ describe('bootstrapMFE (host-app)', () => {
         themeSchema,
         languageCodeSchema,
         languageSchema,
+        telemetryReportContextSchema,
         extensionScreenSchema,
         ...CHROME_ACTION_SCHEMAS,
       ]) {

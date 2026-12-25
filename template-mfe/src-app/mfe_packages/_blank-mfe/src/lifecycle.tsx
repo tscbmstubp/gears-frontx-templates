@@ -8,6 +8,7 @@ import { mfeApp } from './init';
 import { anchorKitThemeOnShadowHost } from './shared/anchorKitThemeOnShadowHost';
 import { kitThemeScopeFor } from './shared/kitThemeScope';
 import { DEFAULT_THEME_ID, readBridgeProperty } from './shared/readBridgeProperty';
+import { createBlankReporter, type BlankReporter } from './shared/telemetryReporter';
 import { HomeScreen } from './screens/home/HomeScreen';
 
 /**
@@ -39,6 +40,9 @@ class ScreenLifecycle extends ThemeAwareReactLifecycle {
    */
   private unsubscribeFromTheme: (() => void) | null = null;
 
+  /** Lives from mount to unmount; the screen records through it. */
+  private reporter: BlankReporter | undefined;
+
   constructor() {
     // ThemeAwareReactLifecycle consumes the host handoff and passes the
     // shared server-state runtime into FrontXProvider for this mounted root.
@@ -69,6 +73,9 @@ class ScreenLifecycle extends ThemeAwareReactLifecycle {
     this.portalContainer =
       container instanceof HTMLElement || container instanceof ShadowRoot ? container : undefined;
 
+    this.closeReporter();
+    this.reporter = createBlankReporter(bridge);
+
     super.mount(container, bridge, mountContext);
 
     const host = container instanceof ShadowRoot ? container.host : container;
@@ -95,7 +102,19 @@ class ScreenLifecycle extends ThemeAwareReactLifecycle {
     this.unsubscribeFromTheme?.();
     this.unsubscribeFromTheme = null;
     this.portalContainer = undefined;
-    return super.unmount(container);
+    // The base class unmounts the React root synchronously inside this call, so
+    // records the screen makes in its cleanup are in the reporter when it
+    // flushes. The bridge still sends: the runtime deactivates it only after
+    // this method returned.
+    const unmounted = super.unmount(container);
+    this.closeReporter();
+    return unmounted;
+  }
+
+  private closeReporter(): void {
+    this.reporter?.flush();
+    this.reporter?.dispose();
+    this.reporter = undefined;
   }
 
   /**
@@ -138,7 +157,7 @@ class ScreenLifecycle extends ThemeAwareReactLifecycle {
    * kit's own default applies.
    */
   protected override renderContent(bridge: ChildMfeBridge): React.ReactNode {
-    const screen = <HomeScreen bridge={bridge} />;
+    const screen = <HomeScreen bridge={bridge} reporter={this.reporter} />;
     if (this.portalContainer === undefined) {
       return screen;
     }

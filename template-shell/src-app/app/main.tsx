@@ -9,6 +9,7 @@ import {
   languageCodeSchema,
   languageSchema,
   screenLabelsSchema,
+  telemetryReportContextSchema,
   FRONTX_MFE_ENTRY_MF,
   FRONTX_MFE_MANIFEST_MF,
 } from '../../src/index';
@@ -66,6 +67,7 @@ import { draculaLargeTheme } from '@/app/themes/dracula-large';
 import { applyPersistedTheme } from '@/app/themes/themePersistence';
 import { publishThemeAndLanguage } from '@/app/mfe/sharedProperties';
 import { provideManifest } from '@/app/mfe/bootstrap'; // Serves the manifest of an entry the first time it loads
+import { offerAppSetups, type AppSetupModule } from '@/app/mfe/appSetups';
 import { stampAppliedThemeId } from '@/app/themes/themeIdAttribute';
 
 // Register application-specific GTS schemas before constructing the FrontX app.
@@ -77,6 +79,7 @@ gtsPlugin.registerSchema(themeSchema);
 gtsPlugin.registerSchema(languageCodeSchema);
 gtsPlugin.registerSchema(languageSchema);
 gtsPlugin.registerSchema(screenLabelsSchema);
+gtsPlugin.registerSchema(telemetryReportContextSchema);
 
 // Register accounts service (application-level service for user info)
 apiRegistry.register(AccountsApiService);
@@ -113,6 +116,10 @@ wireDevSignInTriggers(app);
 // registry is not tied to any mount window. From its construction on, the
 // shell publishes its theme and language to its MFEs.
 publishThemeAndLanguage(app, app.mfeRegistry!);
+
+// Setups an added template installs (`mfe/appSetups.ts`). The shell names no
+// template: the map is empty when no package ships an `app-setup.ts`.
+offerAppSetups(import.meta.glob<AppSetupModule>('../verify_packages/*/src/app-setup.ts', { eager: true }));
 
 // Register app-level effects (pass store dispatch, and the auth runtime when there is one)
 registerBootstrapEffects(app.store.dispatch, app.auth);

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1.0",
+  "name": "@gears-frontx/template-telemetry",
+  "version": "0.0.0-spike.0",
+  "description": "SPIKE, not for release: installs the telemetry client setup of a FrontX application shell as a workspace package, with the place for the project's connector and consent storage. It keeps the shell's shared telemetry value current and receives the reports of microfrontends.",
+  "ownershipBoundaries": {
+    "exclusiveSubtrees": [
+      "src-app/verify_packages/telemetry-setup/"
+    ],
+    "sharedFiles": []
+  }
+}

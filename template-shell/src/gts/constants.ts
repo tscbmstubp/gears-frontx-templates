@@ -81,3 +81,10 @@ export const FRONTX_SHARED_PROPERTY_THEME = 'gts.frontx.mfes.comm.shared_propert
  * Shared property type for language/locale information (en/es/etc).
  */
 export const FRONTX_SHARED_PROPERTY_LANGUAGE = 'gts.frontx.mfes.comm.shared_property.v1~frontx.mfes.comm.language.v1~';
+
+/**
+ * Telemetry report context shared property type ID (GTS schema ID). The value
+ * is the shell telemetry client's report context, or null: this shell sets
+ * null, and only a telemetry setup sets anything else.
+ */
+export const FRONTX_SHARED_PROPERTY_TELEMETRY_REPORT_CONTEXT = 'gts.frontx.mfes.comm.shared_property.v1~frontx.mfes.comm.telemetry_report_context.v1~';

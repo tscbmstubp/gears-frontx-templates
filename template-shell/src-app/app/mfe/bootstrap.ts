@@ -24,7 +24,11 @@
  * nested app's own bootstrap included) registers the same content.
  */
 
-import { FRONTX_SHARED_PROPERTY_THEME, FRONTX_SHARED_PROPERTY_LANGUAGE } from '../../../src/index';
+import {
+  FRONTX_SHARED_PROPERTY_THEME,
+  FRONTX_SHARED_PROPERTY_LANGUAGE,
+  FRONTX_SHARED_PROPERTY_TELEMETRY_REPORT_CONTEXT,
+} from '../../../src/index';
 import type { JSONSchema } from '@gears-frontx/gts-plugin';
 import type { FrontXApp } from '@gears-frontx/react';
 import type {
@@ -35,6 +39,7 @@ import type {
   MfeRegistry,
 } from '@gears-frontx/react/mfe';
 import { SIGN_IN_EXTENSION_ID } from '@/app/auth/signIn';
+import { runAppSetups } from './appSetups';
 import { menuLabels, type LabelDictionaryLocation } from './menuLabels';
 import { rememberReleaseList, rememberReleaseManifest } from './releaseRecovery';
 import { startMenuIconsFetch } from '../layout/menuIcons';
@@ -500,6 +505,10 @@ export async function bootstrapMFE(app: FrontXApp, domains: readonly DomainRegis
   registry.updateSharedProperty(FRONTX_SHARED_PROPERTY_THEME, currentThemeId);
   const derivedLanguage = app.i18nRegistry.getLanguage();
   registry.updateSharedProperty(FRONTX_SHARED_PROPERTY_LANGUAGE, derivedLanguage ?? 'en');
+  // No telemetry until a setup says otherwise. Set after the domains and before
+  // the setups: a value is stored only on domains registered by then.
+  registry.updateSharedProperty(FRONTX_SHARED_PROPERTY_TELEMETRY_REPORT_CONTEXT, null);
+  runAppSetups(app);
 
   // The menu icons bundle starts here, in parallel with the boot file fetch
   // below: neither waits for the other, and a slow or missing icons file never

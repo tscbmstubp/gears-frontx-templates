@@ -1,0 +1,19 @@
+{
+  "name": "@gears-frontx/telemetry-setup",
+  "private": true,
+  "version": "0.0.0-spike.0",
+  "type": "module",
+  "scripts": {
+    "type-check": "tsc --noEmit",
+    "test:unit": "vitest --run --passWithNoTests=false && TELEMETRY_BUILD=production vitest --run --passWithNoTests=false"
+  },
+  "dependencies": {
+    "@gears-frontx/telemetry": "0.6.0"
+  },
+  "devDependencies": {
+    "@gears-frontx/gts-plugin": "0.9.0",
+    "@gears-frontx/react": "0.2.0-alpha.22",
+    "typescript": "5.9.3",
+    "vitest": "4.1.4"
+  }
+}

@@ -3,7 +3,8 @@
   "route": "overlay",
   "sharedProperties": [
     "gts.frontx.mfes.comm.shared_property.v1~frontx.mfes.comm.theme.v1~",
-    "gts.frontx.mfes.comm.shared_property.v1~frontx.mfes.comm.language.v1~"
+    "gts.frontx.mfes.comm.shared_property.v1~frontx.mfes.comm.language.v1~",
+    "gts.frontx.mfes.comm.shared_property.v1~frontx.mfes.comm.telemetry_report_context.v1~"
   ],
   "actions": [
     "gts.frontx.mfes.comm.action.v1~frontx.mfes.ext.load_ext.v1~",
