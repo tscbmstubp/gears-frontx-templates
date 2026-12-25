@@ -80,6 +80,9 @@ export function startTelemetry(registry: MfeRegistry, connectors: readonly Telem
     appVersion: '0.0.0',
     autocapture: false,
     collector: false,
+    // A page is the shell's path plus the screen the screen domain shows: the router keeps the
+    // screen in the query, under the screen domain's route key, and no other query parameter counts.
+    pageKey: (location) => `${location.pathname}?screen=${new URLSearchParams(location.search).get('screen') ?? ''}`,
     // The client calls this for every client, also one that takes no reports.
     onReportContextChange: (context) => {
       if (client.acceptsReports()) share(context);

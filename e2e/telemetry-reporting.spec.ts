@@ -104,18 +104,22 @@ test.describe('with the telemetry setup', () => {
     console.log('one record:', JSON.stringify(after.find((r) => r.name === 'blank.home_viewed')));
   });
 
-  test('switching screens makes no page view; a path change does, and the next record names it', async ({ page }) => {
+  test('switching screens makes a page view through the page key; a path change does too, and the next record names it', async ({ page }) => {
     await boot(page);
     await open(page, HELLO_WORLD_EXTENSION_ID);
     const urlOnHello = page.url();
-    const first = await context(page);
+    const onHello = await context(page);
+    const viewsOnHello = (await records(page)).filter((r) => r.name === 'page_view').length;
     await open(page, BLANK_HOME_EXTENSION_ID);
     await page.waitForTimeout(200);
     console.log('addresses:', urlOnHello, page.url());
     expect(new URL(page.url()).search).not.toBe(new URL(urlOnHello).search);
-    // Finding: the shell's router keeps the screen in the query, and navigation capture reads the path only.
-    expect((await context(page)).page).toBe(first.page);
-    expect((await records(page)).filter((r) => r.name === 'page_view')).toHaveLength(1);
+    // The router keeps the screen in the query; the setup's page key counts the screen parameter.
+    const first = await context(page);
+    expect(first.page).not.toBe(onHello.page);
+    const views = (await records(page)).filter((r) => r.name === 'page_view');
+    console.log('page views:', JSON.stringify(views.map((r) => (r as { data?: { url?: string } }).data?.url)));
+    expect(views.length).toBe(viewsOnHello + 1);
 
     const second = await page.evaluate(() => {
       history.pushState(history.state, '', `/spike-path${location.search}`);
